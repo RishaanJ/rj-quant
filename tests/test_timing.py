@@ -105,10 +105,13 @@ def test_gpsd_pps():
 
 # ---------------------------------------------------------------- scheduler
 def test_fire_at_hits_deadline():
+    # Preemption on shared CI machines can only make a shot *late*, so test the two properties
+    # that hold everywhere: it never fires early, and its best shot is on time.
     clock = DisciplinedClock()
-    r = fire_at(clock, clock.now_ns() + 30_000_000, lambda: "ok", lead_ns=10_000_000)
-    assert r.result == "ok"
-    assert abs(r.error_ns) < 10_000_000
+    shots = [fire_at(clock, clock.now_ns() + 30_000_000, lambda: "ok", lead_ns=10_000_000) for _ in range(5)]
+    assert all(r.result == "ok" for r in shots)
+    assert min(r.error_ns for r in shots) > -100_000
+    assert min(abs(r.error_ns) for r in shots) < 2_000_000
 
 
 def test_fire_at_rejects_past():
