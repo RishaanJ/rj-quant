@@ -1,0 +1,27 @@
+[project]
+name = "rjquant"
+version = "0.2.0"
+description = "A quant toolkit for prediction markets: precision timing, Kalshi/Polymarket data, order books, pricing, arbitrage, strike ladders, Kelly sizing, risk, models, forecast pooling, calibration, backtesting, market making and paper trading."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+serial = ["pyserial>=3.5"]
+
+[project.scripts]
+rjq = "rjquant.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rjquant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="rj-quant modules: sense, price, decide, act">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07161e"/>
+      <stop offset="1" stop-color="#04090d"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#67e8f9" fill-opacity="0.08"/>
+    </pattern>
+    <style>
+      .h { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 3px; }
+      .n { font: 700 19px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #f1f5f9; }
+      .d { font: 13.5px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #94a3b8; }
+      .t { rx: 12; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect width="1280" height="560" rx="18" fill="url(#bg2)"/>
+  <rect width="1280" height="560" rx="18" fill="url(#dots)"/>
+
+  <!-- column headers -->
+  <text x="60"  y="70" class="h" fill="#22d3ee">01 · SENSE</text>
+  <text x="370" y="70" class="h" fill="#38bdf8">02 · PRICE</text>
+  <text x="680" y="70" class="h" fill="#fbbf24">03 · DECIDE</text>
+  <text x="990" y="70" class="h" fill="#34d399">04 · ACT &amp; LEARN</text>
+  <g stroke-opacity="0.35" stroke-width="2">
+    <line x1="60"  y1="84" x2="310"  y2="84" stroke="#22d3ee"/>
+    <line x1="370" y1="84" x2="620"  y2="84" stroke="#38bdf8"/>
+    <line x1="680" y1="84" x2="930"  y2="84" stroke="#fbbf24"/>
+    <line x1="990" y1="84" x2="1240" y2="84" stroke="#34d399"/>
+  </g>
+
+  <!-- SENSE -->
+  <g fill="#22d3ee" fill-opacity="0.07" stroke="#22d3ee" stroke-opacity="0.45">
+    <rect class="t" x="40" y="210" width="290" height="84"/>
+    <rect class="t" x="40" y="312" width="290" height="84"/>
+  </g>
+  <text x="60" y="244" class="n">timing</text><text x="60" y="272" class="d">GPS/NTP clock · venue latency &amp; skew</text>
+  <text x="60" y="346" class="n">data</text><text x="60" y="374" class="d">Kalshi + Polymarket books, history</text>
+
+  <!-- PRICE -->
+  <g fill="#38bdf8" fill-opacity="0.07" stroke="#38bdf8" stroke-opacity="0.45">
+    <rect class="t" x="350" y="108" width="290" height="84"/>
+    <rect class="t" x="350" y="210" width="290" height="84"/>
+    <rect class="t" x="350" y="312" width="290" height="84"/>
+    <rect class="t" x="350" y="414" width="290" height="84"/>
+  </g>
+  <text x="370" y="142" class="n">orderbook</text><text x="370" y="170" class="d">microprice · imbalance · cost to fill</text>
+  <text x="370" y="244" class="n">pricing</text><text x="370" y="272" class="d">odds · venue fees · de-vig (Shin, power)</text>
+  <text x="370" y="346" class="n">ladder</text><text x="370" y="374" class="d">strike ladders → implied distributions</text>
+  <text x="370" y="448" class="n">models</text><text x="370" y="476" class="d">digitals · logit vol · Bayes updates</text>
+
+  <!-- DECIDE -->
+  <g fill="#fbbf24" fill-opacity="0.07" stroke="#fbbf24" stroke-opacity="0.45">
+    <rect class="t" x="660" y="108" width="290" height="84"/>
+    <rect class="t" x="660" y="210" width="290" height="84"/>
+    <rect class="t" x="660" y="312" width="290" height="84"/>
+    <rect class="t" x="660" y="414" width="290" height="84"/>
+  </g>
+  <text x="680" y="142" class="n">arbitrage</text><text x="680" y="170" class="d">sum-to-one sets · cross-venue pairs</text>
+  <text x="680" y="244" class="n">sizing</text><text x="680" y="272" class="d">Kelly for binaries &amp; exclusive sets</text>
+  <text x="680" y="346" class="n">risk</text><text x="680" y="374" class="d">exact &amp; copula P&amp;L · VaR · CVaR</text>
+  <text x="680" y="448" class="n">aggregate</text><text x="680" y="476" class="d">log-odds pooling · extremizing</text>
+
+  <!-- ACT & LEARN -->
+  <g fill="#34d399" fill-opacity="0.07" stroke="#34d399" stroke-opacity="0.45">
+    <rect class="t" x="970" y="108" width="290" height="84"/>
+    <rect class="t" x="970" y="210" width="290" height="84"/>
+    <rect class="t" x="970" y="312" width="290" height="84"/>
+    <rect class="t" x="970" y="414" width="290" height="84"/>
+  </g>
+  <text x="990" y="142" class="n">marketmaking</text><text x="990" y="170" class="d">Avellaneda–Stoikov in logit space</text>
+  <text x="990" y="244" class="n">paper</text><text x="990" y="272" class="d">fills against live order books</text>
+  <text x="990" y="346" class="n">backtest</text><text x="990" y="374" class="d">event-driven · fee-aware · settles</text>
+  <text x="990" y="448" class="n">calibration</text><text x="990" y="476" class="d">Brier · Murphy · reliability</text>
+
+  <!-- flow chevrons -->
+  <g fill="none" stroke="#e2e8f0" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M336 296 l7 7 l-7 7"/>
+    <path d="M646 296 l7 7 l-7 7"/>
+    <path d="M956 296 l7 7 l-7 7"/>
+  </g>
+  <!-- feedback loop -->
+  <path d="M1115 506 C 1115 548, 185 548, 185 404" fill="none" stroke="#34d399" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <path d="M179 412 l6 -8 l6 8" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="640" y="542" text-anchor="middle" class="d" fill-opacity="0.8">results feed back into the next forecast</text>
+</svg>
