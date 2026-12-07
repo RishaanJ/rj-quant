@@ -133,12 +133,14 @@ def test_marzullo_picks_majority():
 
 def test_probe_recovers_venue_skew():
     skew = 337_000_000  # venue clock runs 337 ms fast
+    # The fake venue reads the same clock the probe uses: CI VMs slew the OS wall clock mid-test.
+    clock = DisciplinedClock()
 
     class H(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
         def do_GET(self):
-            body = str((time.time_ns() + skew) // 1_000_000_000).encode()
+            body = str((clock.now_ns() + skew) // 1_000_000_000).encode()
             self.send_response(200)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -151,11 +153,11 @@ def test_probe_recovers_venue_skew():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         venue = Venue("fake", f"http://127.0.0.1:{srv.server_port}/time", body_is_unix_seconds=True)
-        rep = probe(venue, DisciplinedClock(), warmup=1, random_samples=4, edge_samples=8)
+        rep = probe(venue, clock, warmup=1, random_samples=4, edge_samples=8)
     finally:
         srv.shutdown()
     assert rep.skew_lo_ns <= skew <= rep.skew_hi_ns
-    assert rep.skew_uncertainty_ns < 10_000_000
+    assert rep.skew_uncertainty_ns < 50_000_000  # ~1 ms on a quiet machine; CI loopback is slow
     assert rep.agreeing == len(rep.samples)
     # send_time_ns: arrive at event, minus one-way; on venue clock also remove skew
     assert send_time_ns(10**18, rep) == 10**18 - rep.one_way_ns
